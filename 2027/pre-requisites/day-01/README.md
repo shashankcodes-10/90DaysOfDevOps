@@ -103,7 +103,7 @@ exit            # leave the server
 ---
 
 ### Part 5: Stop Your Server (2 minutes)
-In the EC2 console, select your instance → **Instance state → Stop instance**.
+In the EC2 console, select your instance → **Instance state → Stop instance**
 
 - **Stop** keeps your server for later days. **Terminate** deletes it.
 - A stopped server still has a disk, which uses a small amount of credit.
@@ -195,5 +195,5 @@ Use hashtags:
 #TrainWithShubham
 ```
 
-Happy Learning
+Happy Learning 
 **TrainWithShubham**
