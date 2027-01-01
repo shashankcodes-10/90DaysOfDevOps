@@ -1,49 +1,25 @@
 # Day 10 – Git: Push, Pull and Branches
 
 ## Task
-Today’s goal is to **work with a repository on GitHub**.
-
-You will:
-- Push your repository to GitHub
-- Clone and pull it
-- Create a branch
+Today your code goes to GitHub.
 
 ---
 
-## Expected Output
-By the end of today, you should have:
+## What To Do
+Start your `devops-day01` server first. Its public IP will have changed.
 
-1. A markdown file named: `day-10-git-remote.md`
-2. Screenshots: `github-repo.png`, `git-branch.png`
+1. **Connect your server to GitHub.** Create a key, then add it under **Settings → SSH and GPG keys** on GitHub. Share only the `.pub` file.
 
----
-
-## Prerequisites
-- Your `devops-day01` server, started (the public IP changes after a stop)
-- Day 09 completed
-
----
-
-## Guidelines
-
-### Part 1: Connect Your Server to GitHub (15 minutes)
 ```bash
 ssh-keygen -t ed25519 -C "you@example.com"    # press Enter for the defaults
 cat ~/.ssh/id_ed25519.pub
 ```
 
-Copy the output into GitHub → **Settings → SSH and GPG keys → New SSH key**.
-
 ```bash
 ssh -T git@github.com
 ```
 
-> Share only the `.pub` file. The other file is your private key.
-
----
-
-### Part 2: Push (10 minutes)
-Create an **empty** repository on GitHub named `devops-practice` (no README).
+2. **Push.** First create an empty repository named `devops-practice` (no README).
 
 ```bash
 cd ~/devops-practice
@@ -51,9 +27,8 @@ git remote add origin git@github.com:<your-username>/devops-practice.git
 git push -u origin main
 ```
 
----
+3. **Clone it, change something, and pull it back.**
 
-### Part 3: Clone and Pull (15 minutes)
 ```bash
 cd ~
 git clone git@github.com:<your-username>/devops-practice.git second-copy
@@ -66,9 +41,8 @@ cd ~/devops-practice
 git pull
 ```
 
----
+4. **Create a branch.** Notice that `notes.md` is not on `main`.
 
-### Part 4: Create a Branch (15 minutes)
 ```bash
 git switch -c feature/notes
 echo "Branches keep new work separate" > notes.md
@@ -79,40 +53,12 @@ git switch main
 ls                            # notes.md is not on main
 ```
 
-> When you are done, **stop** your instance in the EC2 console.
-
----
-
-## Documentation Template
-
-Create your `day-10-git-remote.md` with this structure:
-
-```markdown
-# Day 10 – Git: Push, Pull and Branches
-
-## Commands Used
-[The commands and what each one did]
-
-## Challenges Faced
-[What went wrong and how you fixed it]
-
-## What I Learned
-- Difference between `clone` and `pull`:
-- Why we work on branches:
-- What `origin` means:
-```
-
----
-
-## Why This Matters for DevOps
-Teams never work only on one laptop. Push, pull and branches are how work is shared and reviewed.
+When you finish, **stop** your server.
 
 ---
 
 ## Submission
-1. Clone your fork of this repository (only the first time) and open it
-2. Add your `day-10-git-remote.md` and screenshots to the `day-10/` folder
-3. Run:
+Clone your fork first if you haven't. Add `day-10-git-remote.md` with 3 things you learned, plus these screenshots: `github-repo.png`, `git-branch.png`, to `day-10/` in your fork. Then run:
 
 ```bash
 git pull
@@ -121,17 +67,13 @@ git commit -m "Add Day 10 submission"
 git push
 ```
 
-Hide IP addresses and account details in your screenshots.
+Hide IP addresses and account details in screenshots.
 
 ---
 
 ## Learn in Public
-Share your Day 10 progress on LinkedIn:
+Post 2–3 lines on LinkedIn about pushing your first repository, and add the link.
 
-- Share your GitHub repository link
-- Mention one challenge you faced
-
-Use hashtags:
 ```
 #TayyariJeetKi 
 #DevOpsKaJosh
