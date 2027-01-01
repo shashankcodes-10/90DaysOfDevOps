@@ -1,49 +1,46 @@
-# Day 07 – Your First Web Server
+# Day 06 – DNS and HTTP
 
 ## Task
-Today your server shows a web page to the world.
+Today you see what happens when you open a website.
 
 ---
 
 ## What To Do
 Start your `devops-day01` server first. Its public IP will have changed.
 
-1. **Install nginx**, a web server. Press `q` to leave the status screen.
+1. **Look up DNS**, which turns a name into an IP address.
 
 ```bash
-sudo apt update
-sudo apt install nginx -y
-systemctl status nginx        # press q to quit
-curl -I http://localhost
+dig google.com
+dig google.com +short
+dig google.com MX +short     # mail servers
+dig github.com NS +short     # name servers
 ```
 
-2. **Open port 80.** In your instance's security group, add **HTTP**, source **Anywhere-IPv4**. Then visit `http://<your-public-ip>`.
-
-3. **Make the page yours** and refresh.
+2. **Read HTTP status codes.**
 
 ```bash
-echo "<h1>Hello from <your name>'s server</h1>" | sudo tee /var/www/html/index.html
+curl -I https://github.com
+curl -I http://github.com
+curl -I https://github.com/this-page-does-not-exist-12345
+curl -s -o /dev/null -w "%{http_code}\n" https://google.com
 ```
 
-4. **Check who visited.**
-
-```bash
-sudo tail -n 10 /var/log/nginx/access.log
-```
+3. **Write what each code means:** `200`, `301`, `403`, `404`, `500`, `502`.
 
 When you finish, **stop** your server.
 
 ---
 
 ## Submission
-In your fork, open `day-07/` and click **Add file → Upload files**. Upload `day-07-web-server.md` with 3 things you learned, plus these screenshots: `nginx-status.png`, `nginx-page.png`.
+In your fork, open `day-06/` and click **Add file → Upload files**. Upload `day-06-dns-http.md` with 3 things you learned, plus these screenshots: `dig-output.png`, `curl-status.png`.
 
 Hide IP addresses and account details in screenshots.
 
 ---
 
 ## Learn in Public
-Post 2–3 lines on LinkedIn about your first web page (hide the IP).
+Post 2–3 lines on LinkedIn about one status code and what it means.
 
 ```
 #TayyariJeetKi 
