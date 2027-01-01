@@ -1,113 +1,50 @@
 # Day 02 – Networking: IP, Subnets and Ports
 
 ## Task
-Today’s goal is to **understand how machines find each other on a network**.
-
-You will:
-- Check the private and public IP of your server
-- Work out the size of a few subnets
-- List the ports your server is listening on
+Today you find out your server's IP addresses, practise subnets and see which ports are open.
 
 ---
 
-## Expected Output
-By the end of today, you should have:
+## What To Do
+Start your `devops-day01` server first. Its public IP will have changed.
 
-1. A markdown file named: `day-02-networking.md`
-2. Screenshots: `ip-check.png`, `open-ports.png`
+1. **Check your IP.** The private one works inside your network, the public one from the internet.
 
----
-
-## Prerequisites
-- Your `devops-day01` server, started (the public IP changes after a stop)
-- Day 01 completed
-
----
-
-## Guidelines
-
-### Part 1: Check Your IP (15 minutes)
 ```bash
 ip addr                              # private IP (look for 10.x or 172.x)
 curl https://checkip.amazonaws.com   # public IP
 ```
 
-A **private IP** works only inside your network. A **public IP** can be reached from the internet.
+2. **Work out subnets by hand.** `/24` gives 256 addresses, 254 of them usable. Fill in the rest. (AWS keeps 5 per subnet, not 2.)
 
----
-
-### Part 2: Work Out Subnets (25 minutes)
-In `192.168.1.0/24`, the `/24` means the first 24 bits are the network part. The remaining 8 bits give 256 addresses, of which 254 are usable.
-
-Fill this table by hand:
-
-| CIDR | Total addresses | Usable hosts |
-|------|-----------------|--------------|
+| CIDR | Total | Usable |
+|------|-------|--------|
 | /24 | 256 | 254 |
 | /25 | | |
 | /26 | | |
 | /28 | | |
 
-> AWS reserves 5 addresses in every subnet, not 2. A `/24` subnet in AWS has 251 usable addresses.
+3. **See the open ports.** Find the one SSH uses, then note what usually runs on `22`, `80`, `443` and `3306`.
 
----
-
-### Part 3: List Open Ports (15 minutes)
 ```bash
 sudo ss -tulpn
 ```
 
-Find the port used by SSH. Then write what normally runs on ports `22`, `80`, `443` and `3306`.
-
-> When you are done, **stop** your instance in the EC2 console.
-
----
-
-## Documentation Template
-
-Create your `day-02-networking.md` with this structure:
-
-```markdown
-# Day 02 – Networking: IP, Subnets and Ports
-
-## Commands Used
-[The commands and what each one did]
-
-## Challenges Faced
-[What went wrong and how you fixed it]
-
-## What I Learned
-- Difference between private and public IP:
-- What the number after `/` means:
-- Why a port is needed along with an IP:
-```
-
----
-
-## Why This Matters for DevOps
-Almost every production problem has a network side. To check why an app is not reachable, you need to know its IP, subnet and port.
+When you finish, **stop** your server.
 
 ---
 
 ## Submission
-1. Open your fork of this repository on GitHub and go to `day-02/`
-2. Click **Add file → Upload files**
-3. Upload `day-02-networking.md` and your screenshots
-4. Click **Commit changes**
+In your fork, open `day-02/` and click **Add file → Upload files**. Upload `day-02-networking.md` with 3 things you learned, plus these screenshots: `ip-check.png`, `open-ports.png`.
 
-Hide IP addresses and account details in your screenshots.
+Hide IP addresses and account details in screenshots.
 
 ---
 
 ## Learn in Public
-Share your Day 02 progress on LinkedIn:
+Post 2–3 lines on LinkedIn about what you learned about IPs, subnets and ports.
 
-- Share one thing you understood about subnets or ports
-- Mention one challenge you faced
-
-Use hashtags:
 ```
-#TayyariJeetKi 
 #DevOpsKaJosh
 #TrainWithShubham
 ```
