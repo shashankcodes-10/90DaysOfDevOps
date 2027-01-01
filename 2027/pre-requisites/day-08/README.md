@@ -1,41 +1,23 @@
 # Day 08 – Git: Your First Repository
 
 ## Task
-Today’s goal is to **track the changes in your files with Git**.
-
-You will:
-- Set up Git
-- Create a repository
-- Make 3 commits
+Today you start tracking your work with Git.
 
 ---
 
-## Expected Output
-By the end of today, you should have:
+## What To Do
+Start your `devops-day01` server first. Its public IP will have changed.
 
-1. A markdown file named: `day-08-git.md`
-2. Screenshots: `git-log.png`
+1. **Tell Git who you are.**
 
----
-
-## Prerequisites
-- Your `devops-day01` server, started (the public IP changes after a stop)
-- Day 07 completed
-
----
-
-## Guidelines
-
-### Part 1: Set Up Git (10 minutes)
 ```bash
 git --version                 # if missing: sudo apt install git -y
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 ```
 
----
+2. **Create a repository and make your first commit.**
 
-### Part 2: Create a Repository and First Commit (20 minutes)
 ```bash
 mkdir ~/devops-practice && cd ~/devops-practice
 git init -b main
@@ -45,9 +27,8 @@ git add README.md
 git commit -m "Add README"
 ```
 
----
+3. **Make two more commits**, then look at your history.
 
-### Part 3: Two More Commits (20 minutes)
 ```bash
 echo "- ls, cd, pwd" > commands.md
 git add commands.md
@@ -61,53 +42,20 @@ git commit -m "Add permission commands"
 git log --oneline
 ```
 
-> When you are done, **stop** your instance in the EC2 console.
-
----
-
-## Documentation Template
-
-Create your `day-08-git.md` with this structure:
-
-```markdown
-# Day 08 – Git: Your First Repository
-
-## Commands Used
-[The commands and what each one did]
-
-## Challenges Faced
-[What went wrong and how you fixed it]
-
-## What I Learned
-- Difference between `git add` and `git commit`:
-- What `git status` shows:
-- Why a commit message should be clear:
-```
-
----
-
-## Why This Matters for DevOps
-Code, pipelines and infrastructure files all live in Git. It is the starting point of every CI/CD pipeline.
+When you finish, **stop** your server.
 
 ---
 
 ## Submission
-1. Open your fork of this repository on GitHub and go to `day-08/`
-2. Click **Add file → Upload files**
-3. Upload `day-08-git.md` and your screenshots
-4. Click **Commit changes**
+In your fork, open `day-08/` and click **Add file → Upload files**. Upload `day-08-git.md` with 3 things you learned, plus these screenshots: `git-log.png`.
 
-Hide IP addresses and account details in your screenshots.
+Hide IP addresses and account details in screenshots.
 
 ---
 
 ## Learn in Public
-Share your Day 08 progress on LinkedIn:
+Post 2–3 lines on LinkedIn about your first commits, with a screenshot of `git log --oneline`.
 
-- Share your `git log --oneline` screenshot
-- Mention one challenge you faced
-
-Use hashtags:
 ```
 #TayyariJeetKi 
 #DevOpsKaJosh
