@@ -1,32 +1,15 @@
 # Day 09 – Docker: Images and Containers
 
 ## Task
-Today’s goal is to **run your first application in a container**.
-
-You will:
-- Install Docker
-- Run nginx in a container
-- Stop and remove it
+Today you run your first container. An image is the package, a container is that package running.
 
 ---
 
-## Expected Output
-By the end of today, you should have:
+## What To Do
+Start your `devops-day01` server first. Its public IP will have changed.
 
-1. A markdown file named: `day-09-docker.md`
-2. Screenshots: `docker-ps.png`, `docker-curl.png`
+1. **Install Docker.**
 
----
-
-## Prerequisites
-- Your `devops-day01` server, started (the public IP changes after a stop)
-- Day 08 completed
-
----
-
-## Guidelines
-
-### Part 1: Install Docker (15 minutes)
 ```bash
 sudo apt update
 sudo apt install docker.io -y
@@ -34,17 +17,14 @@ sudo usermod -aG docker ubuntu
 newgrp docker                 # apply the group change
 ```
 
-Then continue:
+When the new shell opens, continue:
 
 ```bash
 docker --version
 docker run hello-world
 ```
 
----
-
-### Part 2: Run nginx (20 minutes)
-An **image** is the package. A **container** is a running copy of that image.
+2. **Run nginx** and check that it answers.
 
 ```bash
 docker pull nginx
@@ -56,62 +36,28 @@ curl http://$IP
 docker logs web
 ```
 
----
+3. **Stop and remove it.**
 
-### Part 3: Stop and Remove (10 minutes)
 ```bash
 docker stop web
 docker ps -a
 docker rm web
 ```
 
-> When you are done, **stop** your instance in the EC2 console.
-
----
-
-## Documentation Template
-
-Create your `day-09-docker.md` with this structure:
-
-```markdown
-# Day 09 – Docker: Images and Containers
-
-## Commands Used
-[The commands and what each one did]
-
-## Challenges Faced
-[What went wrong and how you fixed it]
-
-## What I Learned
-- Difference between an image and a container:
-- What `-d` does:
-- Difference between `docker ps` and `docker ps -a`:
-```
-
----
-
-## Why This Matters for DevOps
-Containers let an application run the same way on every machine. Kubernetes and most CI/CD pipelines are built around them.
+When you finish, **stop** your server.
 
 ---
 
 ## Submission
-1. Open your fork of this repository on GitHub and go to `day-09/`
-2. Click **Add file → Upload files**
-3. Upload `day-09-docker.md` and your screenshots
-4. Click **Commit changes**
+In your fork, open `day-09/` and click **Add file → Upload files**. Upload `day-09-docker.md` with 3 things you learned, plus these screenshots: `docker-ps.png`, `docker-curl.png`.
 
-Hide IP addresses and account details in your screenshots.
+Hide IP addresses and account details in screenshots.
 
 ---
 
 ## Learn in Public
-Share your Day 09 progress on LinkedIn:
+Post 2–3 lines on LinkedIn about image vs container, in your own words.
 
-- Explain image and container in your own words
-- Mention one challenge you faced
-
-Use hashtags:
 ```
 #TayyariJeetKi 
 #DevOpsKaJosh
